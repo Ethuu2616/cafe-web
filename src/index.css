@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-poppins text-body;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply text-xs sm:text-sm font-semibold uppercase tracking-eyebrow text-caramel;
+  }
+  .btn-primary {
+    @apply bg-caramel-btn text-white font-poppins font-semibold text-base px-7 py-3.5 rounded-full 
+           flex items-center gap-2 transition-all duration-300 
+           hover:shadow-card hover:-translate-y-0.5 hover:brightness-90 active:scale-95;
+  }
+  .btn-outline {
+    @apply border-2 border-caramel text-caramel font-poppins font-semibold text-base px-7 py-3.5 rounded-full 
+           flex items-center gap-2 transition-all duration-300 
+           hover:bg-caramel hover:text-white hover:-translate-y-0.5 active:scale-95;
+  }
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
