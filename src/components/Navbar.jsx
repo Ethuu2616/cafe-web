@@ -54,8 +54,14 @@ export default function Navbar() {
           {/* Text */}
           <div className="leading-none select-none">
             <div
-              className="font-serif italic text-ink leading-none"
-              style={{ fontSize: '28px', letterSpacing: '-0.3px' }}
+              style={{
+                fontFamily: "'Cinzel Decorative', serif",
+                fontWeight: 700,
+                fontSize: '22px',
+                color: '#2B211B',
+                lineHeight: 1,
+                letterSpacing: '1px',
+              }}
             >
               Inquib
             </div>

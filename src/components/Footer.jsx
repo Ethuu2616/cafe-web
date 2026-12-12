@@ -42,7 +42,7 @@ export default function Footer() {
                 }}
               />
               <div className="leading-none">
-                <div className="font-serif italic text-cream leading-none" style={{ fontSize: '24px' }}>Inquib</div>
+                <div style={{ fontFamily: "'Cinzel Decorative', serif", fontWeight: 700, fontSize: '18px', color: '#F8F3EC', lineHeight: 1, letterSpacing: '1px' }}>Inquib</div>
                 <div className="font-sans text-cream/50 uppercase leading-none mt-1" style={{ fontSize: '8.5px', letterSpacing: '2px' }}>
                   Coffee & Eatery
                 </div>
