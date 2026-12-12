@@ -1,278 +1,183 @@
-import { useState, useEffect, useCallback } from 'react';
-import { ArrowRight, MapPin, Coffee, Utensils, Laptop, Heart } from 'lucide-react';
-import { IMAGES } from '../data/siteData';
-import { useFadeUp } from '../hooks/useFadeUp';
-
-const SLIDES = [
-  {
-    image: IMAGES.heroCappuccino,
-    alt: 'Cappuccino with latte art in a speckled ceramic cup on a saucer with a chocolate chip cookie and scattered coffee beans',
-  },
-  {
-    image: IMAGES.heroSlide2,
-    alt: 'Cozy café interior with warm lighting',
-  },
-  {
-    image: IMAGES.heroSlide3,
-    alt: 'Barista preparing specialty coffee',
-  },
-];
-
-const FEATURES = [
-  { icon: Coffee,   label: 'Specialty\nCoffee'  },
-  { icon: Utensils, label: 'Fresh\nFood'         },
-  { icon: Laptop,   label: 'Work\nFriendly'      },
-  { icon: Heart,    label: 'Cozy\nAmbience'      },
-];
+import { ShoppingBag, CalendarDays } from 'lucide-react';
+import { HERO } from '../data/content';
+import FeatureStrip from './FeatureStrip';
 
 export default function Hero() {
-  const [slide, setSlide] = useState(0);
-  const textRef = useFadeUp();
-
-  const nextSlide = useCallback(() => setSlide(s => (s + 1) % SLIDES.length), []);
-
-  useEffect(() => {
-    const t = setInterval(nextSlide, 5000);
-    return () => clearInterval(t);
-  }, [nextSlide]);
-
   return (
-    /*
-     * Full-width cream band — same as every other section background.
-     * No max-width here so the band spans the viewport.
-     */
-    <section id="home" aria-label="Hero" className="bg-[#FBF3EA] overflow-hidden">
+    <section id="home" aria-label="Hero" className="bg-cream">
 
       {/*
-       * Shared container — identical to Navbar and all section containers:
-       * max-w-7xl  mx-auto  px-4 sm:px-6 lg:px-8
-       * This aligns the left edge of the text with the logo and section headings.
-       * position:relative so the absolutely-positioned image is clipped here.
-       */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+       * ── POSITIONING PARENT ────────────────────────────────────────
+       * maxWidth:1200px + margin:auto + padding:24px each side.
+       * This is IDENTICAL to every other section's container.
+       * position:relative makes THIS the anchor for the image,
+       * so right:0 on the image stops at THIS div's right edge —
+       * the same column as the last product card, about row, etc.
+       * ─────────────────────────────────────────────────────────── */}
+      <div
+        id="hero-container"
+        style={{
+          position: 'relative',
+          maxWidth: '1200px',
+          marginLeft: 'auto',
+          marginRight: 'auto',
+          paddingLeft: '24px',
+          paddingRight: '24px',
+        }}
+      >
 
-        {/*
-         * Row: text column (normal flow) + image (absolutely positioned).
-         * Height is fixed so the absolute image has a known container.
-         * Mobile: auto height, stacked column.
-         * Tablet md: 460px.
-         * Desktop lg+: 560px.
-         */}
-        <div className="
-          relative
-          flex flex-col
-          md:flex-row md:items-center
-          md:h-[460px]
-          lg:h-[560px]
-        ">
+        {/* ── ROW ─────────────────────────────────────────────────── */}
+        <div
+          id="hero-row"
+          style={{
+            position: 'relative',
+            minHeight: '520px',
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
 
-          {/* ── TEXT COLUMN ──────────────────────────────────────────────────
-              flex-shrink-0 + explicit width on md+ so the absolute image
-              can never push or squeeze this column.
-              Width is 42% of the container on desktop — matches the 58% image.
-          ─────────────────────────────────────────────────────────────────── */}
+          {/* ── IMAGE ─────────────────────────────────────────────────
+              Absolutely positioned inside the 1200px container.
+              right:0  → container's right edge, NOT the viewport edge.
+              top/bottom:0 → fills the full row height.
+              width:64% → right 64% of the 1200px container.
+              mask fades only the left 28% so the cup stays sharp.
+          ────────────────────────────────────────────────────────── */}
           <div
-            className="
-              relative z-10 py-10
-              md:py-0 md:flex-shrink-0
-              flex items-center
-            "
-            style={{ width: undefined }}
+            id="hero-img"
+            style={{
+              position: 'absolute',
+              top: 0,
+              right: 0,
+              bottom: 0,
+              width: '64%',
+              overflow: 'hidden',
+              borderRadius: '16px',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 28%)',
+              maskImage:       'linear-gradient(to right, transparent 0%, #000 28%)',
+            }}
           >
-            {/* On md+ cap the text block so it stays in the left 42% */}
-            <div
-              ref={textRef}
-              className="fade-up flex flex-col gap-5 w-full"
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800&q=90"
+              alt="Cappuccino with latte art on a saucer on a wooden table with plants and warm café interior"
+              fetchpriority="high"
+              loading="eager"
               style={{
-                maxWidth: 'min(100%, 480px)',
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: '60% center',
+                display: 'block',
               }}
-            >
+            />
+          </div>
 
-              {/* Eyebrow */}
-              <p
-                className="font-poppins font-medium uppercase text-caramel"
-                style={{ fontSize: '12px', letterSpacing: '0.25em' }}
+          {/* ── TEXT ──────────────────────────────────────────────────
+              z-index:2 → above the image.
+              maxWidth:460px → stays in the left ~38%.
+          ────────────────────────────────────────────────────────── */}
+          <div
+            id="hero-text"
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              maxWidth: '460px',
+              paddingTop: '64px',
+              paddingBottom: '80px',
+            }}
+          >
+            <p className="font-script text-caramel" style={{ fontSize: '22px', marginBottom: '14px' }}>
+              {HERO.script} <span style={{ color: '#e53e3e', fontSize: '18px' }}>♥</span>
+            </p>
+
+            <h1 className="font-serif text-ink" style={{ fontSize: 'clamp(36px, 4.4vw, 56px)', lineHeight: 1.08, marginBottom: '18px' }}>
+              <span style={{ display: 'block' }}>{HERO.h1Line1}</span>
+              <span style={{ display: 'block' }}>
+                {HERO.h1Line2a}
+                <em className="text-caramel" style={{ fontStyle: 'italic' }}>{HERO.h1Line2b}</em>
+                {HERO.h1Line2c}
+              </span>
+            </h1>
+
+            <p className="font-sans text-muted" style={{ fontSize: '15px', lineHeight: 1.7, maxWidth: '360px', marginBottom: '28px' }}>
+              {HERO.para}
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+              <button
+                onClick={() => document.querySelector('#menu')?.scrollIntoView({ behavior: 'smooth' })}
+                className="font-sans font-semibold hover:opacity-90 transition-opacity"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '10px',
+                  background: '#1E140E', color: '#F8F3EC',
+                  fontSize: '13px', letterSpacing: '1px', textTransform: 'uppercase',
+                  padding: '13px 22px', borderRadius: '6px', border: 'none', cursor: 'pointer',
+                }}
               >
-                Premium Coffee Experience
-              </p>
+                <ShoppingBag size={16} strokeWidth={1.5} />
+                {HERO.btn1}
+              </button>
 
-              {/* H1: 64px desktop → 52px 1024px → 38px mobile via clamp */}
-              <h1
-                className="font-playfair font-bold text-espresso"
-                style={{ lineHeight: 1.08 }}
+              <button
+                onClick={() => document.querySelector('#reservation')?.scrollIntoView({ behavior: 'smooth' })}
+                className="font-sans font-semibold hover:bg-espresso hover:text-cream transition-colors"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '10px',
+                  background: 'transparent', color: '#1E140E',
+                  fontSize: '13px', letterSpacing: '1px', textTransform: 'uppercase',
+                  padding: '12px 22px', borderRadius: '6px', border: '1.5px solid #1E140E', cursor: 'pointer',
+                }}
               >
-                <span className="block" style={{ fontSize: 'clamp(38px, 4.5vw, 64px)' }}>
-                  More Than
-                </span>
-                <span className="block" style={{ fontSize: 'clamp(38px, 4.5vw, 64px)' }}>
-                  Just{' '}
-                  <em className="not-italic italic text-caramel relative inline-block">
-                    Coffee
-                    {/* Leaf swash */}
-                    <svg
-                      className="absolute text-caramel opacity-75"
-                      style={{ width: '22px', height: '22px', right: '-26px', top: '-2px' }}
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 5-8 5a1 1 0 0 0 3 0z" />
-                    </svg>
-                  </em>
-                </span>
-              </h1>
-
-              {/* Paragraph */}
-              <p
-                className="text-body font-poppins"
-                style={{ fontSize: 'clamp(15px, 1.2vw, 17px)', lineHeight: 1.7, maxWidth: '420px' }}
-              >
-                Artisan coffee, fresh bites, and a cozy ambience — your perfect
-                place to relax, work, and connect.
-              </p>
-
-              {/* Buttons */}
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-                <button
-                  className="btn-primary"
-                  style={{ fontSize: '15px', fontWeight: 600, padding: '14px 28px', gap: '12px' }}
-                >
-                  Order Online <ArrowRight size={15} />
-                </button>
-                <button
-                  className="btn-outline"
-                  style={{ fontSize: '15px', fontWeight: 600, padding: '14px 28px', gap: '12px' }}
-                >
-                  <MapPin size={15} /> Find a Café
-                </button>
-              </div>
-
-              {/* Feature icons */}
-              <div className="flex flex-wrap" style={{ gap: '28px', paddingTop: '4px' }}>
-                {FEATURES.map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="flex flex-col items-center text-center"
-                    style={{ gap: '8px', minWidth: '52px' }}
-                  >
-                    <div
-                      className="rounded-full bg-caramel/10 flex items-center justify-center flex-shrink-0"
-                      style={{ width: '34px', height: '34px' }}
-                    >
-                      <Icon size={16} className="text-caramel" />
-                    </div>
-                    <span
-                      className="font-poppins font-medium text-body whitespace-pre-line"
-                      style={{ fontSize: '13px', lineHeight: 1.3 }}
-                    >
-                      {label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
+                <CalendarDays size={16} strokeWidth={1.5} />
+                {HERO.btn2}
+              </button>
             </div>
           </div>
 
-          {/* ── MOBILE IMAGE (static, below text) ──────────────────────────── */}
-          <div
-            className="relative w-full overflow-hidden md:hidden flex-shrink-0"
-            style={{ height: '280px', borderRadius: '32px 32px 0 0' }}
-          >
-            <SlideImages slide={slide} />
-            {/* top-to-bottom fade for mobile */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              aria-hidden="true"
-              style={{ background: 'linear-gradient(to bottom, #FBF3EA 0%, transparent 30%)' }}
-            />
-            <SlideDots slide={slide} setSlide={setSlide} />
-          </div>
+        </div>{/* end #hero-row */}
 
-          {/* ── DESKTOP / TABLET IMAGE (absolutely positioned) ──────────────
-              right:0 means it ends on the SAME right edge as the container's
-              padding boundary — aligning with the navbar's "Order Online" button
-              and the drink cards.
-              width: 58% of the container. height: 100% of the fixed-height row.
-              overflow:hidden clips the rounded left edge cleanly.
-          ─────────────────────────────────────────────────────────────────── */}
-          <div
-            className="hidden md:block absolute top-0 right-0 h-full overflow-hidden"
-            style={{
-              width: '58%',
-              borderRadius: '160px 0 0 160px',
-            }}
-          >
-            <SlideImages slide={slide} />
-
-            {/* Cream → transparent gradient across the left 22% — no gray */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              aria-hidden="true"
-              style={{
-                background:
-                  'linear-gradient(to right, #FBF3EA 0%, #FBF3EAd0 6%, #FBF3EA66 14%, transparent 22%)',
-              }}
-            />
-
-            <SlideDots slide={slide} setSlide={setSlide} />
-          </div>
-
+        {/* ── FEATURE STRIP ─────────────────────────────────────────
+            Normal flow, full container width.
+            Negative marginTop overlaps the image's bottom edge.
+            zIndex:10 → above the image.
+        ────────────────────────────────────────────────────────── */}
+        <div id="hero-strip" style={{ position: 'relative', zIndex: 10, marginTop: '-52px' }}>
+          <FeatureStrip />
         </div>
-      </div>
+
+        <div style={{ height: '32px' }} />
+
+      </div>{/* end #hero-container */}
+
+      {/* ── RESPONSIVE ─────────────────────────────────────────────── */}
+      <style>{`
+        @media (max-width: 1024px) {
+          #hero-row { min-height: 460px !important; }
+          #hero-img { width: 60% !important; }
+        }
+        @media (max-width: 768px) {
+          #hero-row {
+            min-height: unset !important;
+            display: block !important;
+          }
+          #hero-img {
+            position: static !important;
+            display: block !important;
+            width: 100% !important;
+            height: 260px !important;
+            border-radius: 12px !important;
+            -webkit-mask-image: none !important;
+            mask-image: none !important;
+          }
+          #hero-text {
+            max-width: 100% !important;
+            padding-top: 28px !important;
+            padding-bottom: 24px !important;
+          }
+          #hero-strip { margin-top: 16px !important; }
+        }
+      `}</style>
     </section>
-  );
-}
-
-/* ── Shared sub-components ───────────────────────────────────────────── */
-
-function SlideImages({ slide }) {
-  return (
-    <>
-      {SLIDES.map((s, i) => (
-        <img
-          key={i}
-          src={s.image}
-          alt={s.alt}
-          loading={i === 0 ? 'eager' : 'lazy'}
-          className="absolute inset-0 w-full h-full transition-opacity duration-1000"
-          style={{
-            objectFit: 'cover',
-            objectPosition: '60% 55%',
-            opacity: i === slide ? 1 : 0,
-          }}
-        />
-      ))}
-    </>
-  );
-}
-
-function SlideDots({ slide, setSlide }) {
-  return (
-    <div
-      className="absolute flex gap-2"
-      style={{ bottom: '20px', right: '20px' }}
-      role="tablist"
-      aria-label="Hero slides"
-    >
-      {SLIDES.map((_, i) => (
-        <button
-          key={i}
-          onClick={() => setSlide(i)}
-          role="tab"
-          aria-selected={i === slide}
-          aria-label={`Slide ${i + 1}`}
-          className="rounded-full transition-all duration-300"
-          style={{
-            width:      i === slide ? '20px' : '10px',
-            height:     '10px',
-            background: i === slide ? '#8B4A25' : 'rgba(255,255,255,0.65)',
-            border:     'none',
-            cursor:     'pointer',
-            padding:    0,
-          }}
-        />
-      ))}
-    </div>
   );
 }

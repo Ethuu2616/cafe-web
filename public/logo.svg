@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- White background (browser default, transparent on cream via mix-blend-mode) -->
+  <rect width="200" height="200" fill="white"/>
+
+  <!-- Outer dark brown ring -->
+  <circle cx="100" cy="100" r="97" fill="#5C3317"/>
+
+  <!-- Thin cream ring -->
+  <circle cx="100" cy="100" r="90" fill="#E8D5B0"/>
+
+  <!-- Inner circle (cream/off-white top half) -->
+  <circle cx="100" cy="100" r="84" fill="#F5E6C8"/>
+
+  <!-- Brown banner across the middle -->
+  <clipPath id="circClip"><circle cx="100" cy="100" r="84"/></clipPath>
+  <rect x="10" y="88" width="180" height="44" fill="#5C3317" clip-path="url(#circClip)"/>
+
+  <!-- "Café" text on brown banner -->
+  <text x="100" y="118" text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic" font-weight="700"
+    font-size="30" fill="white" letter-spacing="1">Café</text>
+
+  <!-- Coffee cup body -->
+  <ellipse cx="100" cy="66" rx="20" ry="6" fill="#5C3317" opacity="0.25"/>
+  <path d="M80 52 Q80 72 100 72 Q120 72 120 52 Z" fill="#7A4520"/>
+  <path d="M82 52 Q82 70 100 70 Q118 70 118 52 Z" fill="#5C3317"/>
+  <!-- Cup surface / coffee -->
+  <ellipse cx="100" cy="52" rx="18" ry="5" fill="#9B6B3C"/>
+  <!-- Saucer -->
+  <ellipse cx="100" cy="73" rx="26" ry="6" fill="#7A4520"/>
+  <ellipse cx="100" cy="72" rx="26" ry="5" fill="#9B6B3C"/>
+  <!-- Handle -->
+  <path d="M120 58 Q132 58 132 64 Q132 70 120 70"
+    fill="none" stroke="#7A4520" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Steam wisps -->
+  <path d="M92 44 Q89 39 92 34 Q95 29 92 24"
+    fill="none" stroke="#5C3317" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M100 42 Q97 37 100 32 Q103 27 100 22"
+    fill="none" stroke="#5C3317" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M108 44 Q105 39 108 34 Q111 29 108 24"
+    fill="none" stroke="#5C3317" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Coffee beans (bottom section) -->
+  <!-- Left bean -->
+  <ellipse cx="76" cy="152" rx="12" ry="8" fill="#7A4520" transform="rotate(-25 76 152)"/>
+  <line x1="65" y1="149" x2="87" y2="155" stroke="#5C3317" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Center bean (larger) -->
+  <ellipse cx="100" cy="156" rx="14" ry="9" fill="#9B6B3C"/>
+  <line x1="86" y1="156" x2="114" y2="156" stroke="#5C3317" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Right bean -->
+  <ellipse cx="124" cy="152" rx="12" ry="8" fill="#7A4520" transform="rotate(25 124 152)"/>
+  <line x1="113" y1="155" x2="135" y2="149" stroke="#5C3317" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Inner decorative ring -->
+  <circle cx="100" cy="100" r="84" fill="none" stroke="#E8D5B0" stroke-width="3"/>
+  <circle cx="100" cy="100" r="78" fill="none" stroke="#9B6B3C" stroke-width="1" opacity="0.5"/>
+</svg>

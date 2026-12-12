@@ -1,44 +1,33 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        espresso: '#2B1810',
-        caramel: '#8B4A25',
-        'caramel-light': '#A0562B',
-        'caramel-dark': '#7A3B1D',
-        body: '#5A4638',
-        cream: '#FBF3EA',
-        blush: '#F5E3D3',
-        'card-white': '#FFFFFF',
-        border: '#EBD9C8',
+        cream:    '#F8F3EC',
+        beige:    '#F1E8DC',
+        espresso: '#1E140E',
+        caramel:  '#B08A5B',
+        ink:      '#2B211B',
+        muted:    '#6B5E55',
       },
       fontFamily: {
-        playfair: ['"Playfair Display"', 'Georgia', 'serif'],
-        poppins: ['Poppins', 'sans-serif'],
+        serif:  ['"DM Serif Display"', 'Georgia', 'serif'],
+        script: ['"Dancing Script"', 'cursive'],
+        sans:   ['Poppins', 'sans-serif'],
       },
-      borderRadius: {
-        '2xl': '16px',
-        '3xl': '20px',
-        '4xl': '32px',
-      },
-      backgroundImage: {
-        'cream-gradient': 'linear-gradient(135deg, #FBF3EA 0%, #F5E3D3 100%)',
-        'caramel-btn': 'linear-gradient(135deg, #A0562B 0%, #7A3B1D 100%)',
-      },
+      maxWidth: { container: '1200px' },
       boxShadow: {
-        soft: '0 4px 24px rgba(43, 24, 16, 0.08)',
-        card: '0 8px 32px rgba(43, 24, 16, 0.12)',
-        'card-hover': '0 16px 48px rgba(43, 24, 16, 0.18)',
+        soft: '0 6px 20px rgba(30,20,14,0.08)',
+        lift: '0 12px 28px rgba(30,20,14,0.14)',
       },
-      letterSpacing: {
-        eyebrow: '0.25em',
+      screens: {
+        sm: '480px',
+        md: '768px',
+        lg: '992px',
+        xl: '1280px',
       },
     },
   },
   plugins: [],
-}
+};

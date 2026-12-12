@@ -1,174 +1,149 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Search, ArrowRight, ShoppingCart, Menu, X } from 'lucide-react';
-import { NAV_LINKS } from '../data/siteData';
-import SearchOverlay from './SearchOverlay';
-import BrandLogo from './BrandLogo';
+import { useState, useEffect } from 'react';
+import { ShoppingBag, Menu, X } from 'lucide-react';
+import { NAV_LINKS } from '../data/content';
 
-export default function Navbar({ cartCount }) {
-  const [activeLink, setActiveLink] = useState('#home');
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-
-  const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 10);
-
-    // Update active link on scroll
-    const sections = NAV_LINKS.map((l) => l.href.replace('#', ''));
-    for (let i = sections.length - 1; i >= 0; i--) {
-      const el = document.getElementById(sections[i]);
-      if (el && el.getBoundingClientRect().top <= 120) {
-        setActiveLink(`#${sections[i]}`);
-        break;
-      }
-    }
-  }, []);
+  const [active,   setActive]   = useState('#home');
+  const [open,     setOpen]     = useState(false);
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [handleScroll]);
+    const fn = () => setScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
 
-  const handleNavClick = (href) => {
-    setActiveLink(href);
-    setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  const go = (href) => {
+    setActive(href);
+    setOpen(false);
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <>
-      <nav
-        className={`sticky top-0 z-50 bg-cream font-poppins transition-shadow duration-300 ${
-          scrolled ? 'shadow-soft' : 'border-b border-border'
-        }`}
-        role="navigation"
-        aria-label="Main navigation"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
+    <header
+      className={`sticky top-0 z-50 bg-cream transition-shadow duration-300 ${
+        scrolled ? 'shadow-soft' : 'border-b border-beige'
+      }`}
+      style={{ height: '80px' }}
+    >
+      <div className="max-w-container mx-auto px-6 h-full flex items-center justify-between gap-6">
 
-            {/* Logo — badge + live text, eagerly loaded */}
-            {/* Desktop: 52px badge | Tablet: 48px | Mobile: 44px, no tagline */}
-            <div className="flex-shrink-0">
-              {/* Desktop lg+ */}
-              <div className="hidden lg:block">
-                <BrandLogo
-                  size={52}
-                  onClick={() => handleNavClick('#home')}
-                />
-              </div>
-              {/* Tablet md–lg */}
-              <div className="hidden md:block lg:hidden">
-                <BrandLogo
-                  size={48}
-                  onClick={() => handleNavClick('#home')}
-                />
-              </div>
-              {/* Mobile */}
-              <div className="block md:hidden">
-                <BrandLogo
-                  size={44}
-                  hideTagline
-                  onClick={() => handleNavClick('#home')}
-                />
-              </div>
+        {/* ── Logo ───────────────────────────────────────────────────── */}
+        <a
+          href="#home"
+          onClick={e => { e.preventDefault(); go('#home'); }}
+          aria-label="Inquib — go to homepage"
+          className="flex items-center gap-3 flex-shrink-0 group"
+        >
+          {/* Logo badge image */}
+          <img
+            src="/logo.svg"
+            alt="Inquib logo"
+            width="48"
+            height="48"
+            style={{
+              width: '48px',
+              height: '48px',
+              objectFit: 'contain',
+              display: 'block',
+              flexShrink: 0,
+              mixBlendMode: 'multiply', /* removes white bg on cream navbar */
+            }}
+          />
+
+          {/* Text */}
+          <div className="leading-none select-none">
+            <div
+              className="font-serif italic text-ink leading-none"
+              style={{ fontSize: '28px', letterSpacing: '-0.3px' }}
+            >
+              Inquib
             </div>
-
-            {/* Desktop nav links */}
-            <ul className="hidden lg:flex items-center gap-1" role="list">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
-                    className={`relative px-4 py-2 text-base font-medium transition-colors duration-200 rounded-full
-                      ${activeLink === link.href
-                        ? 'text-caramel font-semibold'
-                        : 'text-body hover:text-caramel'
-                      }`}
-                    aria-current={activeLink === link.href ? 'page' : undefined}
-                  >
-                    {link.label}
-                    {activeLink === link.href && (
-                      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-0.5 bg-caramel rounded-full" />
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
-
-            {/* Right actions */}
-            <div className="flex items-center gap-2">
-              {/* Search */}
-              <button
-                onClick={() => setSearchOpen(true)}
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-body hover:text-caramel hover:border-caramel transition-colors"
-                aria-label="Open search"
-              >
-                <Search size={16} />
-              </button>
-
-              {/* Cart (desktop) */}
-              <button
-                className="hidden lg:flex relative w-9 h-9 rounded-full border border-border items-center justify-center text-body hover:text-caramel hover:border-caramel transition-colors"
-                aria-label={`Cart, ${cartCount} items`}
-              >
-                <ShoppingCart size={16} />
-                {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-caramel text-white text-[9px] flex items-center justify-center font-bold">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-
-              {/* Order Online */}
-              <button className="hidden lg:flex btn-primary text-sm py-2.5 px-5">
-                Order Online
-                <ArrowRight size={14} />
-              </button>
-
-              {/* Mobile hamburger */}
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="lg:hidden w-9 h-9 rounded-full border border-border flex items-center justify-center text-body"
-                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={menuOpen}
-              >
-                {menuOpen ? <X size={18} /> : <Menu size={18} />}
-              </button>
+            <div
+              className="font-sans text-muted uppercase leading-none mt-1"
+              style={{ fontSize: '8.5px', letterSpacing: '2.5px' }}
+            >
+              Coffee &amp; Eatery
             </div>
           </div>
-        </div>
+        </a>
 
-        {/* Mobile menu */}
-        {menuOpen && (
-          <div className="lg:hidden bg-cream border-t border-border px-4 py-4 flex flex-col gap-2">
-            {NAV_LINKS.map((link) => (
+        {/* ── Desktop nav links ──────────────────────────────────────── */}
+        <nav className="hidden lg:flex items-center gap-9 flex-1 justify-center" aria-label="Main navigation">
+          {NAV_LINKS.map(link => {
+            const isActive = active === link.href;
+            return (
               <button
                 key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className={`text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors
-                  ${activeLink === link.href ? 'bg-caramel/10 text-caramel font-semibold' : 'text-body hover:bg-caramel/5'}`}
+                onClick={() => go(link.href)}
+                aria-current={isActive ? 'page' : undefined}
+                className="relative font-sans font-medium text-ink hover:text-caramel transition-colors duration-200"
+                style={{ fontSize: '13px', letterSpacing: '0.5px', paddingBottom: '4px' }}
               >
                 {link.label}
+                {/* Active underline */}
+                {isActive && (
+                  <span
+                    className="absolute left-1/2 -translate-x-1/2 bg-espresso rounded-full"
+                    style={{ bottom: '-10px', width: '16px', height: '2px' }}
+                  />
+                )}
               </button>
-            ))}
-            <div className="flex gap-3 mt-2">
-              <button
-                onClick={() => { setMenuOpen(false); setSearchOpen(true); }}
-                className="btn-outline flex-1 justify-center py-2.5 text-sm"
-              >
-                <Search size={14} /> Search
-              </button>
-              <button className="btn-primary flex-1 justify-center py-2.5 text-sm">
-                Order Online <ArrowRight size={14} />
-              </button>
-            </div>
-          </div>
-        )}
-      </nav>
+            );
+          })}
+        </nav>
 
-      <SearchOverlay isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-    </>
+        {/* ── Right: Order Online + hamburger ───────────────────────── */}
+        <div className="flex items-center gap-3 flex-shrink-0">
+          <button
+            onClick={() => go('#menu')}
+            className="hidden lg:flex items-center gap-2 bg-espresso text-cream font-sans font-semibold uppercase rounded-full hover:opacity-90 active:scale-95 transition-all"
+            style={{ fontSize: '12px', letterSpacing: '1px', padding: '12px 22px' }}
+          >
+            <ShoppingBag size={15} strokeWidth={1.5} />
+            Order Online
+          </button>
+
+          <button
+            onClick={() => setOpen(o => !o)}
+            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-[6px] border border-beige text-ink hover:border-caramel transition-colors"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open
+              ? <X    size={18} strokeWidth={1.5} />
+              : <Menu size={18} strokeWidth={1.5} />
+            }
+          </button>
+        </div>
+      </div>
+
+      {/* ── Mobile dropdown ───────────────────────────────────────── */}
+      {open && (
+        <div className="lg:hidden bg-cream border-t border-beige px-6 py-4 flex flex-col gap-1 shadow-soft">
+          {NAV_LINKS.map(link => (
+            <button
+              key={link.href}
+              onClick={() => go(link.href)}
+              className={`text-left px-3 py-3 rounded-[6px] font-sans font-medium transition-colors ${
+                active === link.href
+                  ? 'bg-beige text-ink font-semibold'
+                  : 'text-muted hover:text-ink'
+              }`}
+              style={{ fontSize: '14px' }}
+            >
+              {link.label}
+            </button>
+          ))}
+          <button
+            onClick={() => go('#menu')}
+            className="mt-3 flex items-center justify-center gap-2 bg-espresso text-cream font-sans font-semibold uppercase rounded-full"
+            style={{ fontSize: '12px', letterSpacing: '1px', padding: '12px 22px' }}
+          >
+            <ShoppingBag size={15} strokeWidth={1.5} /> Order Online
+          </button>
+        </div>
+      )}
+    </header>
   );
 }
